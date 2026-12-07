@@ -1,7 +1,12 @@
+// @ts-expect-error TS(2451): Cannot redeclare block-scoped variable 'userAPI'.
 const userAPI = require('./apiBooks.js')
 
 class usersController {
-    constructor(name, password) {
+    name: any;
+    password: any;
+    token: any;
+    userId: any;
+    constructor(name: any, password: any) {
         this.name = name + '__' + Date.now()
         this.password = password || 'P@ssw0rd123'
         this.userId = null
@@ -23,7 +28,7 @@ class usersController {
         this.token = response.data.token
         return this
     }
-    async addBooks(isbn) {
+    async addBooks(isbn: any) {
         const response = await userAPI.addBook(this.userId, this.token, isbn)
         return response.data
     }
@@ -31,15 +36,15 @@ class usersController {
         const response = await userAPI.getUser(this.userId, this.token)
         return response.data
     }
-    async getBookInfo(isbn) {
+    async getBookInfo(isbn: any) {
         const response = await userAPI.getBookInfo(isbn)
         return response.data
     }
-    async deleteBook(isbn) {
+    async deleteBook(isbn: any) {
         const response = await userAPI.deleteBook(this.userId, this.token, isbn)
         return response.data
     }
-    async changeBook(oldIsbn, newIsbn) {
+    async changeBook(oldIsbn: any, newIsbn: any) {
         const response = await userAPI.changeBook(this.userId, this.token, oldIsbn, newIsbn)
         return response.data
     }
