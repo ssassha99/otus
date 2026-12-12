@@ -1,0 +1,9 @@
+node_modules
+.idea
+reports
+coverage
+Dockerfile
+.dockerignore
+.git
+.gitignore
+*.md
