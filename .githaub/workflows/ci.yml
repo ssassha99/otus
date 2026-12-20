@@ -35,7 +35,7 @@ jobs:
           name: allure-report
           path: reports/allure-report/
 
-  publish:
+    publish:
     needs: test
     runs-on: ubuntu-latest
     steps:
@@ -48,9 +48,14 @@ jobs:
           name: allure-report
           path: reports/allure-report
 
+      - name: Copy report to root for GitHub Pages
+        run: |
+          mkdir -p public
+          cp -r reports/allure-report/* public/
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: reports/allure-report
-          publish_branch: zadanie_14 
+          publish_dir: public
+          publish_branch: zadanie_14
