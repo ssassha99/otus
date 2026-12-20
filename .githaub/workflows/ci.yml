@@ -35,7 +35,7 @@ jobs:
           name: allure-report
           path: reports/allure-report/
 
-    publish:
+  publish:
     needs: test
     runs-on: ubuntu-latest
     steps:
