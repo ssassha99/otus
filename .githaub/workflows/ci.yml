@@ -39,23 +39,15 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
       - name: Download Allure report artifact
         uses: actions/download-artifact@v4
         with:
           name: allure-report
-          path: reports/allure-report
-
-      - name: Copy report to root for GitHub Pages
-        run: |
-          mkdir -p public
-          cp -r reports/allure-report/* public/
+          path: .
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: public
+          publish_dir: ./reports/allure-report   # ← публикуем именно эту папку
           publish_branch: zadanie_14
