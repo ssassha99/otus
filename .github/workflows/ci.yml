@@ -1,4 +1,4 @@
-name: CI #fadsfas
+name: CI
 
 on:
   push:
