@@ -48,13 +48,10 @@ jobs:
           name: allure-report
           path: .
 
-      - name: Copy report to root for GitHub Pages
-        run: |
-          cp -r reports/allure-report/* .
-
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@v3 
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: .
+          publish_dir: ./reports/allure-report 
           publish_branch: zadanie_14
+          keep_files: true     
