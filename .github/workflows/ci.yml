@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [zadanie_14]
+  pull_request:
+    branches: [zadanie_14]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Clean old results 
+        run: rm -rf reports/allure-results reports/allure-report || true
+
+      - name: Run tests
+        continue-on-error: true
+        run: npm test
+
+      - name: Generate Allure report
+        run: npm run allure:ci
+
+      - name: Upload Allure report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: reports/allure-report/
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    if: always()
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download Allure report artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: allure-report
+          path: .
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./reports/allure-report
+          publish_branch: gh-pages
+          force_orphan: true
+          allow_empty_commit: false
+          keep_files: false
+          enable_jekyll: false
+
+  notify:
+    needs: publish
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Send result to Telegram
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_CHAT_ID }}
+          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          format: html
+          message: |
+            <b>🤖 CI/CD ${{ github.repository }}</b>
+            Статус: ${{ job.status == 'success' && '✅ Success' || '❌ Failed' }}
+            Ветка: ${{ github.ref_name }}
+            Коммит: <code>${{ github.sha }}</code>
+            Автор: ${{ github.actor }}
+            Подробности: <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">ссылка на запуск</a>
