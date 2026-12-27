@@ -75,9 +75,9 @@ jobs:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           format: html
           message: |
-            <b>🤖 CI/CD ${{ github.repository }}</b><br>
-            Статус: ${{ job.status == 'success' && '✅ Success' || '❌ Failed' }}<br>
-            Ветка: ${{ github.ref_name }}<br>
-            Коммит: <code>${{ github.sha }}</code><br>
-            Автор: ${{ github.actor }}<br>
+            <b>🤖 CI/CD ${{ github.repository }}</b>
+            Статус: ${{ job.status == 'success' && '✅ Success' || '❌ Failed' }}
+            Ветка: ${{ github.ref_name }}
+            Коммит: <code>${{ github.sha }}</code>
+            Автор: ${{ github.actor }}
             Подробности: <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">ссылка на запуск</a>
