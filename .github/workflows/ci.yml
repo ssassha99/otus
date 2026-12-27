@@ -62,3 +62,22 @@ jobs:
           allow_empty_commit: false
           keep_files: false
           enable_jekyll: false
+
+  notify:
+    needs: publish
+    runs-on: ubuntu-latest
+    if: always()   # отправит и при успехе, и при падении пайплайна
+    steps:
+      - name: Send result to Telegram
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_CHAT_ID }}
+          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          format: markdown
+          message: |
+            🤖 CI/CD ${{ github.repository }}
+            Статус: ${{ job.status == 'success' && '✅ Success' || '❌ Failed' }}
+            Ветка: ${{ github.ref_name }}
+            Коммит: ${{ github.sha }}
+            Автор: ${{ github.actor }}
+            Подробности: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
