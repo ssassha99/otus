@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
 
       - name: Clean old results 
-        run: rm -rf allure-results reports/allure-report || true
+        run: rm -rf reports/allure-results reports/allure-report || true
 
       - name: Run tests
         continue-on-error: true
