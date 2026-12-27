@@ -66,18 +66,18 @@ jobs:
   notify:
     needs: publish
     runs-on: ubuntu-latest
-    if: always()   # отправит и при успехе, и при падении пайплайна
+    if: always()
     steps:
       - name: Send result to Telegram
         uses: appleboy/telegram-action@master
         with:
           to: ${{ secrets.TELEGRAM_CHAT_ID }}
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          format: markdown
+          format: html
           message: |
-            🤖 CI/CD ${{ github.repository }}
-            Статус: ${{ job.status == 'success' && '✅ Success' || '❌ Failed' }}
-            Ветка: ${{ github.ref_name }}
-            Коммит: ${{ github.sha }}
-            Автор: ${{ github.actor }}
-            Подробности: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            <b>🤖 CI/CD ${{ github.repository }}</b><br>
+            Статус: ${{ job.status == 'success' && '✅ Success' || '❌ Failed' }}<br>
+            Ветка: ${{ github.ref_name }}<br>
+            Коммит: <code>${{ github.sha }}</code><br>
+            Автор: ${{ github.actor }}<br>
+            Подробности: <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">ссылка на запуск</a>
